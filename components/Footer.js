@@ -1,0 +1,21 @@
+import Link from 'next/link';
+
+export default function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="container cols">
+        <div>
+          <strong>荒野保護協會 宜蘭親子團第一團</strong>
+          <p className="small" style={{ margin: '6px 0 0' }}>
+            易子而教・親子共學｜尊重生命・愛護環境・棲地守護・回饋社會
+          </p>
+        </div>
+        <div className="small">
+          <Link href="/join">如何加入</Link>　·　<Link href="/guide">入團須知</Link>　·　
+          <Link href="/resources/process">團集會辦理流程</Link>　·　
+          <a href="https://www.sow.org.tw/" target="_blank" rel="noreferrer">荒野保護協會</a>
+        </div>
+      </div>
+    </footer>
+  );
+}

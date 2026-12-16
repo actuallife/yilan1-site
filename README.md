@@ -1,1 +1,85 @@
-# yilan1-site
+# 荒野親子團 宜一團 官方網站
+
+Next.js 14（App Router）＋ Vercel。依《系統分析與需求文件》製作，涵蓋 P0 與 P1 功能。
+
+**沒有設定任何金鑰也能直接啟動**：行事曆、組織、入團須知用內建的 115 學年度資料；公告顯示標示「範例」的示範文章；點名資料存在本機 `.data/kv.json`。
+設定環境變數後，會自動改成讀取 Notion、Google Sheets、Google Drive 與 Vercel KV。
+
+## 本機開發
+
+```bash
+npm install
+cp .env.example .env.local   # 依需要填入
+npm run dev                  # http://localhost:3000
+```
+
+## 頁面一覽
+
+| 網址 | 功能 | 資料來源 |
+|---|---|---|
+| `/` | 首頁：下一次集會、五分團入口、最新公告、近期行事曆 | Notion + Sheets |
+| `/calendar` | 115 學年度行事曆，含總召與各分團月召 | Sheets（未設定時用內建資料） |
+| `/teams/{ant,bee,deer,eagle,parents}` | 分團頁：介紹、團長的話、公告、近期集會、相簿、幹部、導引員、歷任團長 | Notion + Drive |
+| `/teams/{分團}/signup/{YYYY-MM-DD}` | 家長報名表單（蜂團小隊下拉、09 手機驗證） | Vercel KV |
+| `/teams/{分團}/attendance` | 🔒 月召手機點名（到／假／缺），可現場加人 | Vercel KV |
+| `/teams/{分團}/attendance/report` | 🔒 月報表／學年報表，需關懷名單，匯出 PDF、複製到剪貼簿 | Vercel KV |
+| `/guide` | 入團須知 | 靜態 |
+| `/join` | 招生頁，招生狀態由 Notion 控制 | Notion |
+| `/organization` | 組織架構圖 | 靜態 |
+| `/meetings` | 團務會議（公開摘要） | Notion |
+| `/resources`、`/resources/process` | 團集會資源庫（依檔名自動解析）、辦理流程 | Drive |
+| `/search` | 全文搜尋（文章、行事曆、分團、頁面） | 前端即時搜尋 |
+| `/posts/{id}` | 文章內頁 | Notion |
+
+🔒＝需要幹部密碼（`STAFF_PASSWORD`；瀏覽器會跳出登入框，帳號隨便填）。正式環境沒設定密碼時，點名功能會停用，避免孩子的資料外流。
+
+## 各服務設定
+
+### Notion（公告共編）
+1. 到 https://www.notion.so/my-integrations 建立 Integration，取得 Token，填到 `NOTION_TOKEN`。
+2. 建立「宜一團文章庫」資料庫，欄位如下（名稱必須一致）：
+   - `Name`（標題）
+   - `Team`（選擇：蟻團／蜂團／鹿團／鷹團／育成會／全團）
+   - `Type`（選擇：公告／活動紀錄／團長文章／招生資訊）
+   - `Date`（日期）
+   - `Tags`（多選）
+   - `Status`（選擇：草稿／發布／封存）
+   - 可選：`Summary`（文字，列表上顯示的摘要）
+3. 把資料庫分享給 Integration，資料庫 ID 填到 `NOTION_DATABASE_ID`。只有 Status＝發布的文章會顯示。
+4. **招生開關**：在 Type＝招生資訊 的最新一篇文章加上 `開放報名`（核取方塊）、`報名連結`（URL）、`說明會日期`（日期）三個欄位。勾選「開放報名」後，/join 會顯示報名按鈕；取消勾選則顯示「本年度招生已截止」。
+5. **分團頁面**：每個分團建立一個 Notion 頁面，用標題分成「團長的話」「分團介紹」「導引員名單」三段（導引員名單用頓號或換行分隔自然名）。分享給 Integration 後，頁面 ID 填到 `NOTION_PAGE_ANT` 等變數。
+6. **團務會議**（可選）：建立資料庫，欄位為 `Name`、`Date`、`Status`、`Summary`，ID 填到 `NOTION_MEETINGS_DATABASE_ID`。
+
+### Google Sheets（行事曆）
+- 在 Google Cloud 啟用 Sheets API 與 Drive API，建立 API Key，填到 `GOOGLE_API_KEY`。試算表要設成「知道連結的人都能檢視」。
+- `GOOGLE_SHEETS_CALENDAR_RANGE` 填工作表範圍，例如 `115行事曆!A1:Z60`。
+- 網站會找到含「日期」或「活動」的那一列，當作欄位名稱列，再依名稱對應欄位：`月份`、`日期`、`活動`、`地點`、`總召`。各分團月召的欄位名稱要包含分團字與「月召」，例如 `蟻團月召`、`蜂團月召`、`育成月召`。
+- 翔鷹團日期不同時，另外填 `GOOGLE_SHEETS_EAGLE_RANGE`。
+- 讀取失敗時，網站會自動改用內建的 115 學年度資料（`lib/content.js`）。
+
+### Google Drive（相簿、資源庫）
+- 各分團相簿資料夾設成「知道連結的人都能檢視」，資料夾 ID 填到 `DRIVE_FOLDER_ANT` 等變數。網站會讀取兩層子資料夾（例如「蜂團／泥壺蜂小隊／活動名稱」），依拍攝日期按月分組。
+- 資源庫根資料夾 ID 填到 `DRIVE_FOLDER_RESOURCES`。只有檔名符合 `{學年}_{團別}_{次數}_{主題}_{地點}_{活動流程|教案}` 格式的檔案會被列出（他團檔名前面加團名，例如 `北七_`）。
+
+### Vercel KV（點名與報名）
+在 Vercel 專案的 Storage 頁面建立 KV（Upstash Redis）並連結到專案，`KV_REST_API_URL` 與 `KV_REST_API_TOKEN` 會自動設定好。
+
+## 部署
+
+1. 把程式碼推到 GitHub。
+2. 在 Vercel 匯入這個 repository。
+3. 在 Vercel 設定環境變數，至少要有 `STAFF_PASSWORD`、`REVALIDATE_SECRET`。
+4. 之後每次推送都會自動部署。
+
+**內容更新**：Notion、Drive、Sheets 的內容每 5 分鐘自動更新一次（ISR）。想立刻更新，可以呼叫：
+
+```
+https://你的網址/api/revalidate?secret=REVALIDATE_SECRET
+```
+
+## 維護位置
+- 分團名稱、代表色、年齡、小隊、幹部：`lib/teams.js`
+- 內建行事曆、歷任團長、組織、入團條件、流程：`lib/content.js`
+
+## 尚未實作（P2 第二階段）
+AI 活動小幫手、語意搜尋、AI 自動摘要、新文章 Email 通知、照片智慧分類。

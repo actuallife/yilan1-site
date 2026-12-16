@@ -1,0 +1,45 @@
+import { NextResponse } from 'next/server';
+import { getPosts } from '@/lib/notion';
+import { getCalendar } from '@/lib/google';
+import { TEAMS } from '@/lib/teams';
+import { JOIN_CONDITIONS, FEE_NOTE } from '@/lib/content';
+import { fmtRange } from '@/lib/date';
+
+export const revalidate = 300;
+
+// 全文搜尋索引：文章、行事曆、分團、固定頁面。前端下載後即時篩選
+export async function GET() {
+  const [posts, { events }] = await Promise.all([getPosts({ limit: 100 }), getCalendar()]);
+  const index = [
+    ...posts.map((p) => ({
+      kind: p.type,
+      team: p.team,
+      title: p.title,
+      text: [p.excerpt, ...(p.tags || [])].join(' '),
+      url: `/posts/${p.id}`,
+      date: p.date,
+    })),
+    ...events.map((e) => ({
+      kind: '行事曆',
+      team: 'all',
+      title: `${fmtRange(e.date, e.endDate)} ${e.title}`,
+      text: [e.place, e.chief && `總召 ${e.chief}`, ...Object.values(e.leads || {})].filter(Boolean).join(' '),
+      url: '/calendar',
+      date: e.date,
+    })),
+    ...TEAMS.map((t) => ({
+      kind: '分團',
+      team: t.slug,
+      title: `${t.emoji} ${t.name}（${t.ages}）`,
+      text: [t.focus, t.features, t.intro, t.squads.join(' '), `團長 ${t.leader}`].join(' '),
+      url: `/teams/${t.slug}`,
+    })),
+    { kind: '頁面', team: 'all', title: '入團須知', text: JOIN_CONDITIONS.map((c) => c.title + c.body).join(' ') + FEE_NOTE + ' 費用 年費', url: '/guide' },
+    { kind: '頁面', team: 'all', title: '如何加入（招生）', text: '招生說明會 報名 新家庭 共識營', url: '/join' },
+    { kind: '頁面', team: 'all', title: '組織架構', text: '複式團長 育成會長 資訊組 財務組 攝影組 團長 副團', url: '/organization' },
+    { kind: '頁面', team: 'all', title: '團集會資源庫', text: '教案 活動流程 北區他團', url: '/resources' },
+    { kind: '頁面', team: 'all', title: '團集會辦理流程', text: '初勘 總勘 會前會 公告報名 點名 繳交教案', url: '/resources/process' },
+    { kind: '頁面', team: 'all', title: '團務會議', text: '季會 決議 摘要 會議記錄', url: '/meetings' },
+  ];
+  return NextResponse.json(index);
+}

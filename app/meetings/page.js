@@ -1,0 +1,70 @@
+import { getMeetings } from '@/lib/notion';
+import { fmtDate, schoolYearOf, todayTW } from '@/lib/date';
+
+export const revalidate = 300;
+export const metadata = { title: '團務會議', description: '宜一團團務會議制度與決議摘要。' };
+
+export default async function MeetingsPage() {
+  const meetings = await getMeetings();
+  const today = todayTW();
+  const sy = schoolYearOf(today);
+  const current = (meetings || []).filter((m) => m.date && schoolYearOf(m.date) === sy);
+  const older = (meetings || []).filter((m) => m.date && schoolYearOf(m.date) < sy);
+  const byYear = older.reduce((acc, m) => {
+    const y = schoolYearOf(m.date);
+    (acc[y] ||= []).push(m);
+    return acc;
+  }, {});
+
+  return (
+    <div className="container section" style={{ display: 'grid', gap: 32, maxWidth: 860 }}>
+      <header>
+        <h1>團務會議</h1>
+        <p>
+          團務會議<strong>每季一次</strong>，每年 4 次，通常在週日晚上 19:30 以 Google Meet 線上舉行。
+          出席：各分團正副團長、育成會長、複式團長、各功能組組長。由文書組記錄，會後兩週內完成整理。
+        </p>
+        <p className="notice info small" style={{ margin: 0 }}>
+          這裡公開<strong>決議事項摘要</strong>；完整會議記錄（含個別意見、未決事項與財務細節）存放於 Google Drive 限成員資料夾。
+        </p>
+      </header>
+
+      <section>
+        <h2>{sy} 學年度</h2>
+        {meetings === null ? (
+          <p className="muted">文書組在 Notion「團務會議」資料庫上傳摘要後，會自動顯示在這裡。</p>
+        ) : current.length === 0 ? (
+          <p className="muted">本學年度尚無會議紀錄。</p>
+        ) : (
+          <ul className="post-list">
+            {current.map((m) => (
+              <li key={m.id} className="card">
+                <div className="small muted">{fmtDate(m.date, { year: true })}　<span className="chip">{m.date > today ? '預定' : m.status}</span></div>
+                <h3 style={{ margin: '4px 0' }}>{m.title}</h3>
+                {m.summary && <p style={{ margin: 0, whiteSpace: 'pre-line' }}>{m.summary}</p>}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      {Object.keys(byYear).length > 0 && (
+        <section>
+          <h2>歷年紀錄</h2>
+          <div style={{ display: 'grid', gap: 8 }}>
+            {Object.entries(byYear).sort(([a], [b]) => b - a).map(([y, list]) => (
+              <details key={y} className="box">
+                <summary>{y} 學年度（{list.length} 場）</summary>
+                <ul>
+                  {list.map((m) => (
+                    <li key={m.id}><strong>{fmtDate(m.date)}</strong> {m.title}{m.summary ? `：${m.summary}` : ''}</li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}
