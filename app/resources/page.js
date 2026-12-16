@@ -4,7 +4,8 @@ import ResourceList from './ResourceList';
 import { getResources } from '@/lib/google';
 import { getNorthResources } from '@/lib/north';
 
-export const revalidate = 3600;
+// 頁面每 5 分鐘重建（讀取失敗時能很快重試）；Drive 資料本身快取 1 小時
+export const revalidate = 300;
 export const metadata = { title: '團集會資源庫', description: '宜一團與荒野北區各團歷年團集會教案、活動流程。' };
 
 export default async function ResourcesPage() {
@@ -39,7 +40,12 @@ export default async function ResourcesPage() {
       {!configured && (
         <p className="notice info">尚未設定 Google API 金鑰（GOOGLE_API_KEY）。設定後，北區教案區與宜一團資源庫的檔案會自動出現在這裡。</p>
       )}
-      {(own.error || north.error) && <p className="notice">部分資料夾暫時無法讀取，請稍後再試。</p>}
+      {(own.error || north.error) && (
+        <div className="notice">
+          部分資料夾暫時無法讀取，請稍後再試。
+          {north.errorDetail && <div className="small" style={{ marginTop: 4 }}>錯誤訊息：{north.errorDetail}</div>}
+        </div>
+      )}
       {items.length > 0 && (
         <Suspense>
           <ResourceList items={items} />
