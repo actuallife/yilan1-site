@@ -12,7 +12,7 @@ export default async function AttendancePage({ params, searchParams }) {
   const team = getTeam(params.team);
   if (!team || team.slug === 'parents') notFound();
   const { events } = await getTeamCalendar(team.slug);
-  const meetings = events.filter((e) => !e.special).map((e) => ({ date: e.date, title: e.title }));
+  const meetings = events.filter((e) => !e.special && !e.dateTBD).map((e) => ({ date: e.date, title: e.title }));
   const today = todayTW();
   // 預設：今天或最近一次已到的集會，否則下一次
   const past = meetings.filter((m) => m.date <= today);

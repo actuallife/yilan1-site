@@ -1,4 +1,5 @@
 import { getMeetings } from '@/lib/notion';
+import { MEETINGS_115 } from '@/lib/content';
 import { fmtDate, schoolYearOf, todayTW } from '@/lib/date';
 
 export const revalidate = 300;
@@ -32,7 +33,19 @@ export default async function MeetingsPage() {
       <section>
         <h2>{sy} 學年度</h2>
         {meetings === null ? (
-          <p className="muted">文書組在 Notion「團務會議」資料庫上傳摘要後，會自動顯示在這裡。</p>
+          <>
+            <ul className="post-list">
+              {MEETINGS_115.map((m) => (
+                <li key={m.date} className="card" style={{ padding: '12px 16px' }}>
+                  <div className="small muted">
+                    {fmtDate(m.date, { year: true })}{m.time ? ` ${m.time}` : ''}　<span className="chip">{m.date < today ? '已召開' : '預定'}</span>
+                  </div>
+                  <strong>{m.title}</strong>
+                </li>
+              ))}
+            </ul>
+            <p className="small muted" style={{ marginTop: 8 }}>決議摘要由文書組在 Notion「團務會議」資料庫上傳後，會自動顯示在這裡。</p>
+          </>
         ) : current.length === 0 ? (
           <p className="muted">本學年度尚無會議紀錄。</p>
         ) : (

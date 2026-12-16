@@ -7,7 +7,7 @@ import NotionBlocks from '@/components/NotionBlocks';
 import { TEAMS, getTeam } from '@/lib/teams';
 import { getPosts, getTeamPage } from '@/lib/notion';
 import { getAlbum, getTeamCalendar } from '@/lib/google';
-import { CHIEF_HISTORY } from '@/lib/content';
+import { LEADER_HISTORY, PHOTOGRAPHERS } from '@/lib/content';
 import { todayTW } from '@/lib/date';
 
 export const revalidate = 300;
@@ -31,7 +31,8 @@ export default async function TeamPage({ params }) {
     getTeamCalendar(team.slug),
   ]);
   const today = todayTW();
-  const upcoming = events.filter((e) => (e.endDate || e.date) >= today && !e.special).slice(0, 3);
+  const upcoming = events.filter((e) => (e.endDate || e.date) >= today && !['recruit', 'camp'].includes(e.special)).slice(0, 3);
+  const history = LEADER_HISTORY.filter((h) => h[team.slug]).reverse();
   const light = team.slug === 'bee';
 
   return (
@@ -124,28 +125,39 @@ export default async function TeamPage({ params }) {
         <aside id="people" style={{ display: 'grid', gap: 16 }}>
           <div className="card">
             <h3>115 學年度幹部</h3>
-            <p style={{ margin: 0 }}>團長：<strong>{team.leader}</strong></p>
-            <p style={{ margin: 0 }}>副團：<strong>{team.deputy}</strong></p>
-            {team.headcount && <p className="small muted" style={{ margin: '6px 0 0' }}>人數：{team.headcount}</p>}
+            <p style={{ margin: 0 }}>{team.leaderTitle || '團長'}：<strong>{team.leader}</strong></p>
+            {team.deputy && <p style={{ margin: 0 }}>{team.deputyTitle || '副團'}：<strong>{team.deputy}</strong></p>}
+            {team.headcount && <p className="small muted" style={{ margin: '6px 0 0' }}>{team.headcount}</p>}
           </div>
           <div className="card">
-            <h3>導引員</h3>
-            {page?.guides?.length ? (
-              <ul className="name-list">{page.guides.map((g) => <li key={g}>{g}</li>)}</ul>
+            <h3>{team.guideLabel || '導引員'}</h3>
+            {(page?.guides?.length ? page.guides : team.guides)?.length ? (
+              <ul className="name-list">{(page?.guides?.length ? page.guides : team.guides).map((g) => <li key={g}>{g}</li>)}</ul>
             ) : (
-              <p className="small muted" style={{ margin: 0 }}>名單由資訊組長於 Notion 更新後顯示（只列自然名）。</p>
+              <p className="small muted" style={{ margin: 0 }}>名單待更新。</p>
+            )}
+            {team.eagles && (
+              <div style={{ marginTop: 12 }}>
+                <div className="small muted">小鷹</div>
+                {team.eagles.map((g) => (
+                  <p key={g.level} className="small" style={{ margin: '2px 0' }}><b>{g.level}</b>　{g.names.join('、')}</p>
+                ))}
+              </div>
+            )}
+            {PHOTOGRAPHERS[team.slug] && (
+              <p className="small" style={{ margin: '10px 0 0' }}>📷 攝影：{PHOTOGRAPHERS[team.slug].join('、')}</p>
             )}
           </div>
           <div className="card">
-            <h3>歷任複式團長</h3>
+            <h3>歷任{team.slug === 'parents' ? '育成會長' : '團長'}</h3>
             <ul className="timeline">
-              {[...CHIEF_HISTORY].reverse().map((c) => (
-                <li key={c.year} className={c.current ? 'cur' : ''}>
-                  {c.year}　{c.name}{c.current ? '（現任）' : ''}
+              {history.map((h) => (
+                <li key={h.term} className={h.current ? 'cur' : ''}>
+                  {h.term}　{h[team.slug]}{h.current ? '（現任）' : ''}
                 </li>
               ))}
             </ul>
-            <p className="small muted" style={{ margin: '8px 0 0' }}>各分團歷任團長將由行事曆試算表讀取顯示。</p>
+            <p className="small" style={{ margin: '8px 0 0' }}><a href="/organization#history">全團歷任團會長 →</a></p>
           </div>
           {team.slug !== 'parents' && (
             <div className="card">

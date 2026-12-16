@@ -23,7 +23,7 @@ export async function GET() {
       kind: '行事曆',
       team: 'all',
       title: `${fmtRange(e.date, e.endDate)} ${e.title}`,
-      text: [e.place, e.chief && `總召 ${e.chief}`, ...Object.values(e.leads || {})].filter(Boolean).join(' '),
+      text: [e.place, ...Object.values(e.places || {}), e.eagle?.place, e.seasonTheme, e.chief && `總召 ${e.chief}`, '月召', ...Object.values(e.leads || {}), e.eagle?.lead].filter(Boolean).join(' '),
       url: '/calendar',
       date: e.date,
     })),

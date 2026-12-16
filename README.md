@@ -50,12 +50,9 @@ npm run dev                  # http://localhost:3000
 5. **分團頁面**：每個分團建立一個 Notion 頁面，用標題分成「團長的話」「分團介紹」「導引員名單」三段（導引員名單用頓號或換行分隔自然名）。分享給 Integration 後，頁面 ID 填到 `NOTION_PAGE_ANT` 等變數。
 6. **團務會議**（可選）：建立資料庫，欄位為 `Name`、`Date`、`Status`、`Summary`，ID 填到 `NOTION_MEETINGS_DATABASE_ID`。
 
-### Google Sheets（行事曆）
-- 在 Google Cloud 啟用 Sheets API 與 Drive API，建立 API Key，填到 `GOOGLE_API_KEY`。試算表要設成「知道連結的人都能檢視」。
-- `GOOGLE_SHEETS_CALENDAR_RANGE` 填工作表範圍，例如 `115行事曆!A1:Z60`。
-- 網站會找到含「日期」或「活動」的那一列，當作欄位名稱列，再依名稱對應欄位：`月份`、`日期`、`活動`、`地點`、`總召`。各分團月召的欄位名稱要包含分團字與「月召」，例如 `蟻團月召`、`蜂團月召`、`育成月召`。
-- 翔鷹團日期不同時，另外填 `GOOGLE_SHEETS_EAGLE_RANGE`。
-- 讀取失敗時，網站會自動改用內建的 115 學年度資料（`lib/content.js`）。
+### 行事曆與幹部資料
+- 目前的「宜一行事曆115學年度」是放在 Drive 上的 **Excel 檔（.xlsx）**，Google Sheets API 讀不到 Excel 檔，所以行事曆、月召、幹部與歷任團會長都寫在 `lib/content.js`（幹部名單在 `lib/teams.js`），試算表更新時要一併修改這兩個檔案（或請 Claude 依試算表更新）。
+- 若之後把試算表轉成 Google 試算表（檔案 → 儲存為 Google 試算表），並改成一列一場集會、欄位為 `月份／日期／活動／地點／總召／蟻團月召…` 的格式，可設定 `GOOGLE_SHEETS_ID` 與 `GOOGLE_SHEETS_CALENDAR_RANGE` 自動同步（`lib/google.js` 的 `parseCalendarRows`）。
 
 ### Google Drive（相簿、資源庫）
 - 各分團相簿資料夾設成「知道連結的人都能檢視」，資料夾 ID 填到 `DRIVE_FOLDER_ANT` 等變數。網站會讀取兩層子資料夾（例如「蜂團／泥壺蜂小隊／活動名稱」），依拍攝日期按月分組。
@@ -83,7 +80,8 @@ https://你的網址/api/revalidate?secret=REVALIDATE_SECRET
 
 ## 維護位置
 - 分團名稱、代表色、年齡、小隊、幹部：`lib/teams.js`
-- 內建行事曆、歷任團長、組織、入團條件、流程：`lib/content.js`
+- 行事曆（含月召、各分團地點、翔鷹日期）、團務會議日期、歷任團會長、組織、入團條件、流程：`lib/content.js`
+- 各分團幹部、導引員、指導員、小鷹：`lib/teams.js`
 
 ## 尚未實作（P2 第二階段）
 AI 活動小幫手、語意搜尋、AI 自動摘要、新文章 Email 通知、照片智慧分類。

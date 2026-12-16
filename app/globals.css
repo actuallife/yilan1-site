@@ -258,3 +258,5 @@ mark { background: #ffe58a; padding: 0 2px; border-radius: 3px; }
 .res-title { font-weight: 600; text-decoration: none; }
 .res-title:hover { text-decoration: underline; }
 .res-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+.event .leads-title { grid-column: 1 / -1; font-size: 0.78rem; color: var(--muted); }
+.event .leads .wide { grid-column: 1 / -1; }
