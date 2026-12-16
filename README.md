@@ -55,7 +55,11 @@ npm run dev                  # http://localhost:3000
 - 若之後把試算表轉成 Google 試算表（檔案 → 儲存為 Google 試算表），並改成一列一場集會、欄位為 `月份／日期／活動／地點／總召／蟻團月召…` 的格式，可設定 `GOOGLE_SHEETS_ID` 與 `GOOGLE_SHEETS_CALENDAR_RANGE` 自動同步（`lib/google.js` 的 `parseCalendarRows`）。
 
 ### Google Drive（相簿、資源庫）
-- 各分團相簿資料夾設成「知道連結的人都能檢視」，資料夾 ID 填到 `DRIVE_FOLDER_ANT` 等變數。網站會讀取兩層子資料夾（例如「蜂團／泥壺蜂小隊／活動名稱」），依拍攝日期按月分組。
+- **團集會相簿**：照片在宜一團共用雲端硬碟，一個月一個資料夾（例如「115年8月相見歡」），裡面每本相簿一個子資料夾，用「月日＋分團＋地點或活動」命名，例如 `0809蟻團活動`、`1018 育成岳明國小`、`1213-14鷹團新竹聯團`。網站依名稱裡的「蟻／蜂／鹿／鷹／育成」歸到分團，其他（聯團、新家庭入團照）歸為「全團」；相簿裡的子資料夾（例如小隊）會變成相簿內的分組。
+  - 月份資料夾必須設成「**知道連結的任何人都能檢視**」（共用雲端硬碟最上層無法設定，所以要每個月份資料夾分別設定）。**注意：這代表任何人都能在網站上看到這些照片。**
+  - 每月新增資料夾後：在 GitHub 網頁上編輯 [`data/photo-folders.txt`](data/photo-folders.txt)，把新資料夾的連結貼在最後一行並儲存（Commit changes）。
+  - GitHub Actions（`.github/workflows/sync-north.yml`）每天台灣時間 03:17 讀取這些資料夾的公開頁面，存成 `data/photos-index.json`，有變動才提交，Vercel 會自動重新部署。想立刻同步：到 **Actions → 同步北區教案區與相簿 → Run workflow**。本機手動同步：`node scripts/sync-photos.mjs`。
+  - 照片縮圖直接由 Google Drive 提供，網站本身不儲存照片；在 Drive 刪除照片或取消連結分享，隔天同步後網站上就不再出現。
 - **北區教案區**：北區共用的「親子團新教案區」是 2019 年建立的舊式連結分享資料夾，Google API 金鑰無法讀取。所以改由 GitHub Actions（`.github/workflows/sync-north.yml`）每天台灣時間 03:17 讀取它的公開頁面，把檔案清單存成 `data/north-index.json`，有變動才提交，Vercel 會自動重新部署。網站依「學年度／分團／團名」資料夾和 `ILA01B11504…` 檔名代碼自動分類。
   - 想立刻同步：到 GitHub 的 **Actions → 同步北區教案區 → Run workflow**。
   - 要加入其他資料夾（例如 115 學年度起的新位置）：在 GitHub 的 **Settings → Secrets and variables → Actions → Variables** 新增 `DRIVE_FOLDER_NORTH`，填資料夾 ID，多個用逗號分隔（記得把預設的 `1b0kvdeLICqbfIsyW96dDGhh40nCKTV3x` 也填進去）。資料夾必須是「知道連結的人都能檢視」。

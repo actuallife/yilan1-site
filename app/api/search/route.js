@@ -4,10 +4,11 @@ import { getCalendar } from '@/lib/google';
 import { TEAMS } from '@/lib/teams';
 import { JOIN_CONDITIONS, FEE_NOTE } from '@/lib/content';
 import { fmtRange } from '@/lib/date';
+import { albumSummaries } from '@/lib/photos';
 
 export const revalidate = 300;
 
-// 全文搜尋索引：文章、行事曆、分團、固定頁面。前端下載後即時篩選
+// 全文搜尋索引：文章、行事曆、相簿、分團、固定頁面。前端下載後即時篩選
 export async function GET() {
   const [posts, { events }] = await Promise.all([getPosts({ limit: 100 }), getCalendar()]);
   const index = [
@@ -26,6 +27,14 @@ export async function GET() {
       text: [e.place, ...Object.values(e.places || {}), e.eagle?.place, e.seasonTheme, e.chief && `總召 ${e.chief}`, '月召', ...Object.values(e.leads || {}), e.eagle?.lead].filter(Boolean).join(' '),
       url: '/calendar',
       date: e.date,
+    })),
+    ...albumSummaries().map((a) => ({
+      kind: '相簿',
+      team: a.team,
+      title: a.date ? `${fmtRange(a.date, a.endDate)} ${a.title}` : a.title,
+      text: [a.name, a.theme, '照片 相簿'].filter(Boolean).join(' '),
+      url: `/albums/${a.id}`,
+      date: a.date,
     })),
     ...TEAMS.map((t) => ({
       kind: '分團',

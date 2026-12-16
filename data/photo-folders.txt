@@ -1,0 +1,11 @@
+# 團集會照片資料夾（每行一個 Google Drive 資料夾連結或 ID，# 開頭是註解）
+# 每月新增資料夾後：先把資料夾設成「知道連結的任何人都能檢視」，再把連結貼在最後一行。
+# 網站每天凌晨自動同步；也可到 GitHub 的 Actions →「同步照片與教案」→ Run workflow 立即同步。
+# 資料夾裡的子資料夾請用「月日＋分團」命名，例如「0809蟻團活動」「1213-14鷹團新竹聯團」，網站會自動歸到對應分團。
+
+# 115 學年度
+https://drive.google.com/drive/folders/1bw9W_uvGNao7tC3mESQkLSpzCNQ6Enf9  115年8月相見歡
+https://drive.google.com/drive/folders/14i69bDLYpg9RVaPEfl7CLph7rEW_YruP  115年9月大溪國小淨灘
+https://drive.google.com/drive/folders/1cpfktAe7BkE53hxSD0XY3xJUBbwC6S7i  115年10月綠色餐桌
+https://drive.google.com/drive/folders/1nojhQdxGdq8uz5K0A0fP94DmdVkYHBGe  115年11月入團
+https://drive.google.com/drive/folders/1qQYlFqndYsnkkH9YzT0oqWbuWIQlvoYE  115年12月

@@ -2,11 +2,12 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import PostList from '@/components/PostList';
 import EventCard from '@/components/EventCard';
-import Gallery from '@/components/Gallery';
+import AlbumCard from '@/components/AlbumCard';
 import NotionBlocks from '@/components/NotionBlocks';
 import { TEAMS, getTeam } from '@/lib/teams';
 import { getPosts, getTeamPage } from '@/lib/notion';
-import { getAlbum, getTeamCalendar } from '@/lib/google';
+import { getTeamCalendar } from '@/lib/google';
+import { albumSummaries } from '@/lib/photos';
 import { LEADER_HISTORY, PHOTOGRAPHERS } from '@/lib/content';
 import { todayTW } from '@/lib/date';
 
@@ -24,12 +25,12 @@ export function generateMetadata({ params }) {
 export default async function TeamPage({ params }) {
   const team = getTeam(params.team);
   if (!team) notFound();
-  const [posts, page, album, { events }] = await Promise.all([
+  const [posts, page, { events }] = await Promise.all([
     getPosts({ team: team.slug, limit: 5 }),
     getTeamPage(team.slug),
-    getAlbum(team.slug),
     getTeamCalendar(team.slug),
   ]);
+  const albums = albumSummaries(team.slug);
   const today = todayTW();
   const upcoming = events.filter((e) => (e.endDate || e.date) >= today && !['recruit', 'camp'].includes(e.special)).slice(0, 3);
   const history = LEADER_HISTORY.filter((h) => h[team.slug]).reverse();
@@ -104,16 +105,17 @@ export default async function TeamPage({ params }) {
           </section>
 
           <section id="album">
-            <h2>活動相簿</h2>
-            {album.groups.length ? (
-              <Gallery groups={album.groups} />
+            <div className="section-head">
+              <h2>活動相簿</h2>
+              {albums.length > 0 && <a href={`/albums?team=${team.slug}`}>{team.short}所有相簿 →</a>}
+            </div>
+            {albums.length ? (
+              <div className="album-grid">
+                {albums.slice(0, 6).map((a) => <AlbumCard key={a.id} album={a} showTeam={a.team !== team.slug} />)}
+              </div>
             ) : (
               <>
-                <p className="muted small">
-                  {album.configured
-                    ? album.error ? '相簿暫時無法讀取，請稍後再試。' : '相簿資料夾目前沒有照片。'
-                    : '攝影組把照片放進這個分團的 Google Drive 資料夾後，相簿會在 5 分鐘內自動出現。'}
-                </p>
+                <p className="muted small">攝影組把照片放進團的 Google Drive 後，相簿會在隔天自動出現。</p>
                 <div className="placeholder-gallery" aria-hidden="true">
                   {Array.from({ length: 6 }, (_, i) => <div key={i} />)}
                 </div>

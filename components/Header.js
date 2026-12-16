@@ -7,6 +7,7 @@ import Logo from './Logo';
 const NAV = [
   { href: '/calendar', label: '行事曆' },
   { href: '/teams', label: '分團' },
+  { href: '/albums', label: '相簿' },
   { href: '/guide', label: '入團須知' },
   { href: '/join', label: '如何加入' },
   { href: '/organization', label: '組織架構' },

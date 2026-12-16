@@ -3,6 +3,8 @@ import MountainSea from '@/components/MountainSea';
 import TeamCard from '@/components/TeamCard';
 import PostList from '@/components/PostList';
 import EventCard from '@/components/EventCard';
+import AlbumCard from '@/components/AlbumCard';
+import { albumSummaries } from '@/lib/photos';
 import { TEAMS } from '@/lib/teams';
 import { getPosts, notionEnabled } from '@/lib/notion';
 import { getCalendar } from '@/lib/google';
@@ -15,6 +17,7 @@ export default async function Home() {
   const today = todayTW();
   const upcoming = events.filter((e) => (e.endDate || e.date) >= today);
   const next = upcoming[0];
+  const albums = albumSummaries().filter((a) => a.date).slice(0, 4);
 
   return (
     <>
@@ -90,6 +93,18 @@ export default async function Home() {
           </aside>
         </div>
       </section>
+
+      {albums.length > 0 && (
+        <section className="container section" style={{ paddingTop: 0 }}>
+          <div className="section-head">
+            <h2>最新相簿</h2>
+            <Link href="/albums">全部相簿 →</Link>
+          </div>
+          <div className="album-grid">
+            {albums.map((a) => <AlbumCard key={a.id} album={a} />)}
+          </div>
+        </section>
+      )}
 
       <section className="container section" style={{ paddingTop: 0 }}>
         <div className="card" style={{ display: 'grid', gap: 8 }}>
