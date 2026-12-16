@@ -124,7 +124,7 @@ export default async function TeamPage({ params }) {
           </section>
         </div>
 
-        <aside id="people" style={{ display: 'grid', gap: 16 }}>
+        <aside id="people" className="side-cards">
           <div className="card">
             <h3>115 學年度幹部</h3>
             <p style={{ margin: 0 }}>{team.leaderTitle || '團長'}：<strong>{team.leader}</strong></p>

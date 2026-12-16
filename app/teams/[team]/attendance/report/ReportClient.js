@@ -109,7 +109,7 @@ export default function ReportClient({ team, teamName, today }) {
             <div>
               <h3>個人出席明細</h3>
               <div className="table-wrap">
-                <table>
+                <table className="sticky-first">
                   <thead>
                     <tr><th>姓名</th><th>小隊</th><th className="num">到</th><th className="num">假</th><th className="num">缺</th><th className="num">未點</th><th className="num">出席率</th></tr>
                   </thead>

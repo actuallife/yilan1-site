@@ -55,16 +55,16 @@ export default function OrganizationPage() {
       <section>
         <h2>各分團團隊</h2>
         <div className="table-wrap">
-          <table>
+          <table className="stack-table">
             <thead><tr><th>分團</th><th>團長</th><th>副團／副會長</th><th>導引員／指導員</th><th>攝影</th></tr></thead>
             <tbody>
               {TEAMS.map((t) => (
                 <tr key={t.slug}>
                   <td><Link href={`/teams/${t.slug}#people`}>{t.emoji} {t.name}</Link></td>
-                  <td>{t.leader}{t.leaderTitle ? `（${t.leaderTitle}）` : ''}</td>
-                  <td style={{ whiteSpace: 'normal' }}>{t.deputy || '—'}</td>
-                  <td style={{ whiteSpace: 'normal' }}>{t.guides?.join('、') || '—'}</td>
-                  <td>{PHOTOGRAPHERS[t.slug]?.join('、') || '—'}</td>
+                  <td data-label={t.leaderTitle || '團長'}>{t.leader}</td>
+                  <td data-label={t.deputyTitle || '副團'} style={{ whiteSpace: 'normal' }}>{t.deputy || '—'}</td>
+                  <td data-label={t.guideLabel || '導引員'} style={{ whiteSpace: 'normal' }}>{t.guides?.join('、') || '—'}</td>
+                  <td data-label="攝影">{PHOTOGRAPHERS[t.slug]?.join('、') || '—'}</td>
                 </tr>
               ))}
             </tbody>
@@ -76,8 +76,9 @@ export default function OrganizationPage() {
       <section id="history">
         <h2>歷任團會長</h2>
         <p className="small muted">2016 年 8 月起設複式團長，之前由育成會長帶領全團。「（籌）」表示籌備期。</p>
+        <p className="swipe-hint">← 表格可左右滑動 →</p>
         <div className="table-wrap">
-          <table>
+          <table className="sticky-first">
             <thead>
               <tr><th>任期</th>{COLS.map((c) => <th key={c.key}>{c.label}</th>)}</tr>
             </thead>

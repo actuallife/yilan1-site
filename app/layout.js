@@ -9,7 +9,7 @@ export const metadata = {
   openGraph: { siteName: '荒野親子團 宜一團', locale: 'zh_TW', type: 'website' },
 };
 
-export const viewport = { themeColor: '#2D6A4F' };
+export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#2D6A4F' };
 
 export default function RootLayout({ children }) {
   return (

@@ -33,6 +33,8 @@ h2 { font-size: clamp(1.3rem, 3vw, 1.6rem); }
 h3 { font-size: 1.1rem; }
 p { margin: 0 0 1em; }
 .container { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+/* 版面格線的子項目可以縮小（避免表格撐破手機畫面） */
+.container > *, .grid > *, .two-col > *, .home-main > * { min-width: 0; }
 .section { padding-top: 40px; padding-bottom: 40px; }
 .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
 .section-head h2 { margin: 0; }
@@ -48,13 +50,17 @@ p { margin: 0 0 1em; }
 .brand-mark { width: 36px; height: 36px; flex: none; }
 .brand small { display: block; font-weight: 400; font-size: 0.72rem; color: var(--muted); line-height: 1.2; }
 .nav { display: flex; gap: 4px; margin-left: auto; align-items: center; }
-.nav a { text-decoration: none; color: var(--ink); padding: 8px 12px; border-radius: 999px; font-size: 0.95rem; }
+.nav a { white-space: nowrap; text-decoration: none; color: var(--ink); padding: 8px 12px; border-radius: 999px; font-size: 0.95rem; }
 .nav a:hover, .nav a[aria-current='page'] { background: #e9f1ec; color: var(--forest-dark); }
 .nav .search-link { border: 1px solid var(--line); }
 .menu-btn { display: none; margin-left: auto; background: none; border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; font: inherit; }
-@media (max-width: 900px) {
-  .menu-btn { display: block; }
-  .nav { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--paper); flex-direction: column; align-items: stretch; padding: 8px 16px 16px; border-bottom: 1px solid var(--line); }
+/* 選單：寬度不夠放 9 個項目時（平板直放、手機）收成「選單」按鈕 */
+@media (max-width: 1100px) {
+  .nav a { padding: 8px 9px; }
+}
+@media (max-width: 1000px) {
+  .menu-btn { display: block; min-height: 40px; }
+  .nav { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--paper); flex-direction: column; align-items: stretch; padding: 8px 16px 16px; border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(31, 42, 36, 0.12); max-height: calc(100dvh - 64px); overflow-y: auto; }
   .nav.open { display: flex; }
   .nav a { padding: 12px; }
 }
@@ -81,7 +87,19 @@ p { margin: 0 0 1em; }
 .grid { display: grid; gap: 16px; }
 .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.grid-5 { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.grid-5 { grid-template-columns: repeat(5, 1fr); }
+/* 平板：五張卡片一排，內容縮小 */
+@media (max-width: 1000px) {
+  .grid-5 { gap: 10px; }
+  .grid-5 .team-card { padding: 14px 12px 12px; }
+  .grid-5 .team-card h3 { font-size: 1rem; }
+  .grid-5 .team-card .ages, .grid-5 .team-card p { font-size: 0.8rem; }
+}
+/* 手機：兩欄，育成會橫跨整排 */
+@media (max-width: 680px) {
+  .grid-5 { grid-template-columns: 1fr 1fr; }
+  .grid-5 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 .home-main { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: start; }
 @media (max-width: 900px) { .home-main { grid-template-columns: 1fr; } }
 
@@ -136,6 +154,15 @@ p { margin: 0 0 1em; }
 .tabs a:hover { background: rgba(255,255,255,0.3); color: inherit; }
 .two-col { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start; }
 @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+/* 分團頁側欄：電腦在右側一欄；平板改成兩欄卡片；手機一欄 */
+.side-cards { display: grid; gap: 16px; align-content: start; align-items: start; }
+@media (min-width: 601px) and (max-width: 900px) {
+  .side-cards { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  .side-cards .timeline { columns: 2; column-gap: 20px; }
+  .side-cards .timeline li { break-inside: avoid; }
+}
 .name-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
 .name-list li { background: #f3efe5; border-radius: 999px; padding: 4px 12px; font-size: 0.9rem; }
 .timeline { list-style: none; padding: 0; margin: 0; position: relative; }
@@ -190,8 +217,23 @@ p { margin: 0 0 1em; }
 .roll .icon-btn { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 1.1rem; }
 
 /* tables */
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; background: var(--paper); border-radius: 12px; overflow: hidden; font-size: 0.92rem; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; }
+/* 寬表格：第一欄固定，左右滑動時仍看得到 */
+.sticky-first th:first-child, .sticky-first td:first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); box-shadow: 1px 0 0 var(--line); }
+.sticky-first thead th:first-child { background: #eef3ef; }
+.swipe-hint { display: none; font-size: 0.8rem; color: var(--muted); margin: 0 0 6px; text-align: right; }
+@media (max-width: 760px) { .swipe-hint { display: block; } }
+/* 手機：表格改成一列一張卡片 */
+@media (max-width: 680px) {
+  .stack-table thead { display: none; }
+  .stack-table, .stack-table tbody, .stack-table tr, .stack-table td { display: block; width: 100%; }
+  .stack-table { background: transparent; box-shadow: none; }
+  .stack-table tr { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 10px; box-shadow: var(--shadow); }
+  .stack-table td { border: 0; padding: 3px 0; white-space: normal; }
+  .stack-table td:first-child { font-weight: 700; font-size: 1.05rem; padding-bottom: 6px; }
+  .stack-table td[data-label]::before { content: attr(data-label) '：'; color: var(--muted); font-size: 0.85rem; }
+}
+table { width: 100%; border-collapse: collapse; background: var(--paper); border-radius: 12px; overflow: clip; font-size: 0.92rem; }
 th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
 th { background: #eef3ef; font-weight: 600; }
 tr.care td { background: #fdecea; color: #8e2318; font-weight: 600; }
@@ -259,6 +301,9 @@ mark { background: #ffe58a; padding: 0 2px; border-radius: 3px; }
 
 /* 相簿 */
 .album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+/* 首頁「最新相簿」固定 4 張：電腦一排 4 張、平板與手機 2×2 */
+.album-grid.four { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1000px) { .album-grid.four { grid-template-columns: repeat(2, 1fr); } }
 .album-card { display: block; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08); color: inherit; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; }
 .album-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
 .album-card .cover { position: relative; aspect-ratio: 4/3; background: linear-gradient(135deg, #e7e0cf, #d8e4dc); }
@@ -278,4 +323,9 @@ mark { background: #ffe58a; padding: 0 2px; border-radius: 3px; }
   .album-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .album-card h3 { font-size: 0.95rem; }
   .photo-grid { grid-template-columns: repeat(3, 1fr); gap: 3px; }
+}
+
+/* 手機輸入欄位至少 16px，避免 iPhone 點選時自動放大畫面 */
+@media (max-width: 760px) {
+  input, select, textarea { font-size: 16px; }
 }

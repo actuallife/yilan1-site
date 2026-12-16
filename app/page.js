@@ -100,7 +100,7 @@ export default async function Home() {
             <h2>最新相簿</h2>
             <Link href="/albums">全部相簿 →</Link>
           </div>
-          <div className="album-grid">
+          <div className="album-grid four">
             {albums.map((a) => <AlbumCard key={a.id} album={a} />)}
           </div>
         </section>

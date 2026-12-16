@@ -19,7 +19,7 @@ export default function GuidePage() {
       <section>
         <h2>各分團年齡與定位</h2>
         <div className="table-wrap">
-          <table>
+          <table className="stack-table">
             <thead>
               <tr><th>分團</th><th>年齡對象</th><th>教育重點</th><th>活動特色</th></tr>
             </thead>
@@ -27,9 +27,9 @@ export default function GuidePage() {
               {[...KID_TEAMS, parents].map((t) => (
                 <tr key={t.slug}>
                   <td><Link href={`/teams/${t.slug}`}>{t.emoji} {t.name}</Link></td>
-                  <td>{t.ages}</td>
-                  <td>{t.focus}</td>
-                  <td style={{ whiteSpace: 'normal' }}>{t.features}</td>
+                  <td data-label="年齡對象">{t.ages}</td>
+                  <td data-label="教育重點">{t.focus}</td>
+                  <td data-label="活動特色" style={{ whiteSpace: 'normal' }}>{t.features}</td>
                 </tr>
               ))}
             </tbody>
