@@ -11,7 +11,7 @@ export default function AlbumCard({ album, showTeam = true }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={album.cover} alt="" loading="lazy" referrerPolicy="no-referrer" />
         )}
-        <span className="count">📷 {album.photos}{album.videos ? ` · 🎬 ${album.videos}` : ''}</span>
+        <span className="count">精選 {album.picked} 張{album.videos ? ` · 🎬 ${album.videos}` : ''}</span>
       </div>
       <div className="body">
         <div className="meta">

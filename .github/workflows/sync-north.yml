@@ -5,10 +5,10 @@ on:
     # 每天台灣時間 03:17（UTC 19:17）
     - cron: '17 19 * * *'
   workflow_dispatch:
-  # 在 GitHub 上編輯相簿資料夾清單後立即同步
+  # 在 GitHub 上編輯相簿資料夾清單或精華調整清單後立即同步
   push:
     branches: [main]
-    paths: [data/photo-folders.txt]
+    paths: [data/photo-folders.txt, data/photo-picks.txt]
 
 permissions:
   contents: write
@@ -20,7 +20,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -35,6 +35,12 @@ jobs:
         # 照片資料夾讀取失敗時不影響教案區的更新
         continue-on-error: true
         run: node scripts/sync-photos.mjs
+      - name: 挑選相簿精華（去除重複、相似照片；只分析新照片）
+        continue-on-error: true
+        working-directory: scripts/curate
+        run: |
+          npm ci --no-audit --no-fund
+          node curate.mjs
       - name: 有變動才提交（Vercel 會自動重新部署）
         run: |
           if git diff --quiet -- data/; then
@@ -43,6 +49,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/north-index.json data/photos-index.json
+          git add data/
           git commit -m "同步北區教案區與相簿 $(date -u +%Y-%m-%d)"
           git push

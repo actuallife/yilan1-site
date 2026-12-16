@@ -42,7 +42,7 @@ export default function Gallery({ groups, title }) {
   const cur = idx !== null ? flat[idx] : null;
   return (
     <>
-      {named.length > 0 && groups.length > 1 && (
+      {named.length > 1 && groups.length > 2 && (
         <div className="pills" role="group" aria-label="小隊或分組">
           <button aria-pressed={!filter} onClick={() => { setFilter(''); setShown(PAGE); }}>全部</button>
           {groups.map((g) => (

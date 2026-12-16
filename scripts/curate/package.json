@@ -1,0 +1,10 @@
+{
+  "name": "yilan1-photo-curate",
+  "private": true,
+  "type": "module",
+  "description": "挑選相簿精華照片（只在 GitHub Actions 執行，不會部署到網站）",
+  "dependencies": {
+    "onnxruntime-node": "^1.31.1",
+    "sharp": "^0.35.6"
+  }
+}

@@ -59,6 +59,8 @@ npm run dev                  # http://localhost:3000
   - 月份資料夾必須設成「**知道連結的任何人都能檢視**」（共用雲端硬碟最上層無法設定，所以要每個月份資料夾分別設定）。**注意：這代表任何人都能在網站上看到這些照片。**
   - 每月新增資料夾後：在 GitHub 網頁上編輯 [`data/photo-folders.txt`](data/photo-folders.txt)，把新資料夾的連結貼在最後一行並儲存（Commit changes）。
   - GitHub Actions（`.github/workflows/sync-north.yml`）每天台灣時間 03:17 讀取這些資料夾的公開頁面，存成 `data/photos-index.json`，有變動才提交，Vercel 會自動重新部署。想立刻同步：到 **Actions → 同步北區教案區與相簿 → Run workflow**。本機手動同步：`node scripts/sync-photos.mjs`。
+  - **網站只顯示精華**：`scripts/curate/` 會下載每張照片的小縮圖分析，去除重複和相似的照片（連拍、重複上傳），再依清晰度、有沒有拍到人臉、曝光和色彩評分，並讓精華涵蓋整個活動。每本相簿約精選 8～30 張，大合照只留一兩張。分析結果存在 `data/photo-features.json`，之後只分析新照片。有些照片本身是躺著的（相機沒記錄方向），轉 90° 後也像有人臉的照片不會選進精華，避免網站出現躺著的照片。人臉偵測模型是 [Ultra-Light-Fast-Generic-Face-Detector-1MB](https://github.com/Linzaer/Ultra-Light-Fast-Generic-Face-Detector-1MB)（MIT 授權），只用來判斷「有沒有臉」，不會辨識是誰。
+  - 想手動調整精華：在 GitHub 網頁上編輯 [`data/photo-picks.txt`](data/photo-picks.txt)，一行一張照片，`+ 連結` 一定放進精華、`- 連結` 一定不放（照片連結在網站放大照片後按「開啟原檔」取得）。存檔後會自動重新挑選。
   - 照片縮圖直接由 Google Drive 提供，網站本身不儲存照片；在 Drive 刪除照片或取消連結分享，隔天同步後網站上就不再出現。
 - **北區教案區**：北區共用的「親子團新教案區」是 2019 年建立的舊式連結分享資料夾，Google API 金鑰無法讀取。所以改由 GitHub Actions（`.github/workflows/sync-north.yml`）每天台灣時間 03:17 讀取它的公開頁面，把檔案清單存成 `data/north-index.json`，有變動才提交，Vercel 會自動重新部署。網站依「學年度／分團／團名」資料夾和 `ILA01B11504…` 檔名代碼自動分類。
   - 想立刻同步：到 GitHub 的 **Actions → 同步北區教案區 → Run workflow**。

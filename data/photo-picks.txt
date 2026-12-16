@@ -1,0 +1,6 @@
+# 手動調整相簿精華（網站每天自動挑選，這裡可以覆蓋）
+# 每行一張照片：開頭「+」表示一定要放進精華，「-」表示一定不要放（例如閉眼、不想公開的照片）
+# 後面貼照片的 Google Drive 連結（在網站放大照片後按「開啟原檔」即可複製網址）
+# 例如：
+# - https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz/view
+# + https://drive.google.com/file/d/1ZyXwVuTsRqPoNmLkJiHgFeDcBa/view
