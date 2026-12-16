@@ -251,3 +251,10 @@ mark { background: #ffe58a; padding: 0 2px; border-radius: 3px; }
 .steps.vertical li { display: grid; grid-template-columns: 44px 1fr; column-gap: 12px; align-items: start; }
 .steps.vertical li::before { grid-row: span 2; margin: 0; }
 .steps.vertical span { font-size: 0.95rem; color: var(--ink); }
+.filters { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+@media (max-width: 760px) { .filters { grid-template-columns: 1fr 1fr; } .filters .field:first-child { grid-column: 1 / -1; } }
+.res-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.res-list li { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+.res-title { font-weight: 600; text-decoration: none; }
+.res-title:hover { text-decoration: underline; }
+.res-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 0.82rem; color: var(--muted); margin-top: 4px; }

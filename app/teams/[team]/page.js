@@ -75,7 +75,10 @@ export default async function TeamPage({ params }) {
                 </>
               )}
             </div>
-            {team.slug !== 'parents' && <Link href="/guide">查看入團條件與流程 →</Link>}
+            <p style={{ display: 'flex', gap: 16, flexWrap: 'wrap', margin: 0 }}>
+              {team.slug !== 'parents' && <Link href="/guide">查看入團條件與流程 →</Link>}
+              <Link href={`/resources?team=${team.slug}`}>歷年教案與活動流程 →</Link>
+            </p>
           </section>
 
           <section id="news">
