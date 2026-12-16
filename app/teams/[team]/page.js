@@ -77,7 +77,14 @@ export default async function TeamPage({ params }) {
                 </>
               )}
             </div>
-            <p style={{ display: 'flex', gap: 16, flexWrap: 'wrap', margin: 0 }}>
+            {team.rules && (
+              <div className="card team-rules" style={{ '--c': team.color }}>
+                <h3>{team.name}生活規律{team.stage ? `・${team.stage}` : ''}</h3>
+                <ol className="num-list">{team.rules.map((r) => <li key={r}>{r}</li>)}</ol>
+                <p className="small" style={{ margin: '8px 0 0' }}><Link href="/about#rules">認識蟻蜂鹿鷹育四大生活規律 →</Link></p>
+              </div>
+            )}
+            <p style={{ display: 'flex', gap: 16, flexWrap: 'wrap', margin: '16px 0 0' }}>
               {team.slug !== 'parents' && <Link href="/guide">查看入團條件與流程 →</Link>}
               <Link href={`/resources?team=${team.slug}`}>歷年教案與活動流程 →</Link>
             </p>

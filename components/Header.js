@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react';
 import Logo from './Logo';
 
 const NAV = [
+  { href: '/about', label: '關於我們' },
   { href: '/calendar', label: '行事曆' },
   { href: '/teams', label: '分團' },
   { href: '/albums', label: '相簿' },

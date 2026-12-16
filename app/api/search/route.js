@@ -1,3 +1,4 @@
+import { MISSION } from '@/lib/about';
 import { NextResponse } from 'next/server';
 import { getPosts } from '@/lib/notion';
 import { getCalendar } from '@/lib/google';
@@ -43,6 +44,7 @@ export async function GET() {
       text: [t.focus, t.features, t.intro, t.squads.join(' '), `團長 ${t.leader}`].join(' '),
       url: `/teams/${t.slug}`,
     })),
+    { kind: '頁面', team: 'all', title: '關於荒野親子團', text: '宗旨 三生教育 教育理念 教育內涵 生活規律 四大規律 儀典 入團儀典 承諾式 施行細則 章程 協作平台 ' + MISSION + TEAMS.map((t) => t.name + (t.rules || []).join('')).join(' '), url: '/about' },
     { kind: '頁面', team: 'all', title: '入團須知', text: JOIN_CONDITIONS.map((c) => c.title + c.body).join(' ') + FEE_NOTE + ' 費用 年費', url: '/guide' },
     { kind: '頁面', team: 'all', title: '如何加入（招生）', text: '招生說明會 報名 新家庭 共識營', url: '/join' },
     { kind: '頁面', team: 'all', title: '組織架構', text: '複式團長 育成會長 資訊組 財務組 攝影組 團長 副團', url: '/organization' },
