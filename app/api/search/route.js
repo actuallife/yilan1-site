@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { getPosts } from '@/lib/notion';
 import { getCalendar } from '@/lib/google';
 import { TEAMS } from '@/lib/teams';
-import { JOIN_CONDITIONS, FEE_NOTE } from '@/lib/content';
+import { JOIN_CONDITIONS, FEE_NOTE, COUNCIL_115 } from '@/lib/content';
 import { fmtRange } from '@/lib/date';
 import { albumSummaries } from '@/lib/photos';
 
@@ -48,7 +48,7 @@ export async function GET() {
     { kind: '頁面', team: 'all', title: '組織架構', text: '複式團長 育成會長 資訊組 財務組 攝影組 團長 副團', url: '/organization' },
     { kind: '頁面', team: 'all', title: '團集會資源庫', text: '教案 活動流程 北區他團', url: '/resources' },
     { kind: '頁面', team: 'all', title: '團集會辦理流程', text: '初勘 總勘 會前會 公告報名 點名 繳交教案', url: '/resources/process' },
-    { kind: '頁面', team: 'all', title: '團務會議', text: '季會 決議 摘要 會議記錄', url: '/meetings' },
+    { kind: '頁面', team: 'all', title: '團務會議', text: '季會 決議 摘要 會議記錄 團務代表 ' + COUNCIL_115.groups.flatMap((g) => g.names).join(' '), url: '/meetings' },
   ];
   return NextResponse.json(index);
 }

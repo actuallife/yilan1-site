@@ -50,6 +50,7 @@ export default function OrganizationPage() {
             <Node key={g.role} role={g.role} name={g.name} />
           ))}
         </div>
+        <p className="small" style={{ marginTop: 12 }}><Link href="/meetings#council">115 學年度團務代表名單與團務會議時間 →</Link></p>
       </section>
 
       <section>

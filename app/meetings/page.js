@@ -1,5 +1,6 @@
 import { getMeetings } from '@/lib/notion';
-import { MEETINGS_115 } from '@/lib/content';
+import { COUNCIL_115, MEETINGS_115 } from '@/lib/content';
+import TeamChip from '@/components/TeamChip';
 import { fmtDate, schoolYearOf, todayTW } from '@/lib/date';
 
 export const revalidate = 300;
@@ -22,8 +23,8 @@ export default async function MeetingsPage() {
       <header>
         <h1>團務會議</h1>
         <p>
-          團務會議<strong>每季一次</strong>，每年 4 次，通常在週日晚上 19:30 以 Google Meet 線上舉行。
-          出席：各分團正副團長、育成會長、複式團長、各功能組組長。由文書組記錄，會後兩週內完成整理。
+          團務會議<strong>每季一次</strong>，每年 4 次，由複式團長與團務代表出席。
+          團務代表共 {COUNCIL_115.total} 人（不含複式團長），須<strong>半數以上（{COUNCIL_115.quorum} 人）出席</strong>才能開會。由文書組記錄，會後兩週內完成整理。
         </p>
         <p className="notice info small" style={{ margin: 0 }}>
           這裡公開<strong>決議事項摘要</strong>；完整會議記錄（含個別意見、未決事項與財務細節）存放於 Google Drive 限成員資料夾。
@@ -31,21 +32,39 @@ export default async function MeetingsPage() {
       </header>
 
       <section>
-        <h2>{sy} 學年度</h2>
+        <h2>{sy} 學年度會議時間</h2>
+        <ul className="post-list">
+          {MEETINGS_115.map((m) => (
+            <li key={m.date} className="card" style={{ padding: '12px 16px' }}>
+              <div className="small muted">
+                {fmtDate(m.date, { year: true })}{m.time ? ` ${m.time}` : ''}　<span className="chip">{m.date < today ? '已召開' : '預定'}</span>
+              </div>
+              <strong>{m.title}</strong>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="council">
+        <h2>{sy} 學年度團務代表</h2>
+        <p className="small muted">複式團長：<strong style={{ color: 'var(--ink)' }}>{COUNCIL_115.chief}</strong>　・　團務代表 {COUNCIL_115.total} 人，開會須 {COUNCIL_115.quorum} 人以上出席</p>
+        <div className="council">
+          {COUNCIL_115.groups.map((g) => (
+            <div key={g.label} className="card">
+              <h3>
+                {g.team ? <TeamChip slug={g.team} /> : <span className="chip">{g.label}</span>}
+                <span className="small muted">{g.names.length} 人</span>
+              </h3>
+              <ul className="name-list">{g.names.map((n) => <li key={n}>{n}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2>決議摘要</h2>
         {meetings === null ? (
-          <>
-            <ul className="post-list">
-              {MEETINGS_115.map((m) => (
-                <li key={m.date} className="card" style={{ padding: '12px 16px' }}>
-                  <div className="small muted">
-                    {fmtDate(m.date, { year: true })}{m.time ? ` ${m.time}` : ''}　<span className="chip">{m.date < today ? '已召開' : '預定'}</span>
-                  </div>
-                  <strong>{m.title}</strong>
-                </li>
-              ))}
-            </ul>
-            <p className="small muted" style={{ marginTop: 8 }}>決議摘要由文書組在 Notion「團務會議」資料庫上傳後，會自動顯示在這裡。</p>
-          </>
+          <p className="muted small">決議摘要由文書組在 Notion「團務會議」資料庫上傳後，會自動顯示在這裡。</p>
         ) : current.length === 0 ? (
           <p className="muted">本學年度尚無會議紀錄。</p>
         ) : (
