@@ -149,8 +149,8 @@ export default async function TeamPage({ params }) {
               <h3>月召專區</h3>
               <p className="small muted">點名與月報表需要幹部密碼。</p>
               <div className="btn-row">
-                <Link className="btn" href={`/teams/${team.slug}/attendance`}>點名</Link>
-                <Link className="btn ghost" style={{ color: 'var(--forest)' }} href={`/teams/${team.slug}/attendance/report`}>月報表</Link>
+                <a className="btn" href={`/teams/${team.slug}/attendance`}>點名</a>
+                <a className="btn ghost" style={{ color: 'var(--forest)' }} href={`/teams/${team.slug}/attendance/report`}>月報表</a>
               </div>
             </div>
           )}
