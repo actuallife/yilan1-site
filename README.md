@@ -59,7 +59,10 @@ npm run dev                  # http://localhost:3000
 
 ### Google Drive（相簿、資源庫）
 - 各分團相簿資料夾設成「知道連結的人都能檢視」，資料夾 ID 填到 `DRIVE_FOLDER_ANT` 等變數。網站會讀取兩層子資料夾（例如「蜂團／泥壺蜂小隊／活動名稱」），依拍攝日期按月分組。
-- **北區教案區**：預設會讀取北區共用的「親子團新教案區」（`DRIVE_FOLDER_NORTH`，可用逗號分隔填多個資料夾）。網站依「學年度／分團／團名」資料夾和 `ILA01B11504…` 檔名代碼自動分類，每小時同步一次。只要設定好 `GOOGLE_API_KEY` 就會生效。
+- **北區教案區**：北區共用的「親子團新教案區」是 2019 年建立的舊式連結分享資料夾，Google API 金鑰無法讀取。所以改由 GitHub Actions（`.github/workflows/sync-north.yml`）每天台灣時間 03:17 讀取它的公開頁面，把檔案清單存成 `data/north-index.json`，有變動才提交，Vercel 會自動重新部署。網站依「學年度／分團／團名」資料夾和 `ILA01B11504…` 檔名代碼自動分類。
+  - 想立刻同步：到 GitHub 的 **Actions → 同步北區教案區 → Run workflow**。
+  - 要加入其他資料夾（例如 115 學年度起的新位置）：在 GitHub 的 **Settings → Secrets and variables → Actions → Variables** 新增 `DRIVE_FOLDER_NORTH`，填資料夾 ID，多個用逗號分隔（記得把預設的 `1b0kvdeLICqbfIsyW96dDGhh40nCKTV3x` 也填進去）。資料夾必須是「知道連結的人都能檢視」。
+  - 本機手動同步：`node scripts/sync-north.mjs`
 - 宜一團自己的資源庫根資料夾 ID 填到 `DRIVE_FOLDER_RESOURCES`。只有檔名符合 `{學年}_{團別}_{次數}_{主題}_{地點}_{活動流程|教案}` 格式的檔案會被列出（他團檔名前面加團名，例如 `北七_`）。
 
 ### Vercel KV（點名與報名）

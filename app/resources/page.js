@@ -25,27 +25,20 @@ export default async function ResourcesPage() {
     source: 'own',
   }));
   const seen = new Set(ownItems.map((i) => i.id));
-  const items = [...ownItems, ...north.items.filter((i) => !seen.has(i.id)).map((i) => ({ ...i, source: 'north' }))];
-  const configured = own.configured || north.configured;
+  // 只傳畫面需要的欄位給瀏覽器，減少下載量
+  const slim = ({ id, url, title, kind, team, group, year, theme, ym }) => ({ id, url, title, kind, team, group, year, theme, ym, source: 'north' });
+  const items = [...ownItems, ...north.items.filter((i) => !seen.has(i.id)).map(slim)];
 
   return (
     <div className="container section" style={{ display: 'grid', gap: 24 }}>
       <header>
         <h1>團集會資源庫</h1>
         <p className="muted" style={{ margin: 0 }}>
-          荒野北區各團歷年的團集會教案與活動流程，每小時自動與 Google Drive 同步。點檔名會開啟 Drive 原始檔。
+          荒野北區各團歷年的團集會教案與活動流程，每天自動與北區教案區（Google Drive）同步。點檔名會開啟 Drive 原始檔。
           　<Link href="/resources/process">團集會辦理流程 →</Link>
         </p>
       </header>
-      {!configured && (
-        <p className="notice info">尚未設定 Google API 金鑰（GOOGLE_API_KEY）。設定後，北區教案區與宜一團資源庫的檔案會自動出現在這裡。</p>
-      )}
-      {(own.error || north.error) && (
-        <div className="notice">
-          部分資料夾暫時無法讀取，請稍後再試。
-          {north.errorDetail && <div className="small" style={{ marginTop: 4 }}>錯誤訊息：{north.errorDetail}</div>}
-        </div>
-      )}
+      {own.error && <p className="notice">宜一團資源庫資料夾暫時無法讀取，請稍後再試。</p>}
       {items.length > 0 && (
         <Suspense>
           <ResourceList items={items} />

@@ -1,0 +1,40 @@
+name: 同步北區教案區
+
+on:
+  schedule:
+    # 每天台灣時間 03:17（UTC 19:17）
+    - cron: '17 19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-north
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 讀取北區資料夾
+        run: node scripts/sync-north.mjs
+        env:
+          # 可在 GitHub 的 Settings → Secrets and variables → Actions → Variables 設定，多個資料夾用逗號分隔
+          DRIVE_FOLDER_NORTH: ${{ vars.DRIVE_FOLDER_NORTH }}
+      - name: 有變動才提交（Vercel 會自動重新部署）
+        run: |
+          if git diff --quiet -- data/north-index.json; then
+            echo "沒有變動"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/north-index.json
+          git commit -m "同步北區教案區 $(date -u +%Y-%m-%d)"
+          git push

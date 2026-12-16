@@ -36,7 +36,7 @@ export default function ResourceList({ items }) {
       (year === 'all' || i.year === Number(year)) &&
       (team === 'all' || i.team === team) &&
       (kind === 'all' || i.kind === kind) &&
-      terms.every((t) => `${i.title} ${i.group} ${i.theme} ${i.path || ''}`.toLowerCase().includes(t)),
+      terms.every((t) => `${i.title} ${i.group} ${i.theme}`.toLowerCase().includes(t)),
   );
 
   // 依學年度分段顯示
