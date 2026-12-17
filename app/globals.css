@@ -54,11 +54,14 @@ p { margin: 0 0 1em; }
 .nav a:hover, .nav a[aria-current='page'] { background: #e9f1ec; color: var(--forest-dark); }
 .nav .search-link { border: 1px solid var(--line); }
 .menu-btn { display: none; margin-left: auto; background: none; border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; font: inherit; }
-/* 選單：寬度不夠放 9 個項目時（平板直放、手機）收成「選單」按鈕 */
-@media (max-width: 1100px) {
-  .nav a { padding: 8px 9px; }
+/* 頁首比內文寬一些，放得下 10 個選單項目 */
+.site-header .container.bar { max-width: 1340px; }
+/* 選單：寬度不夠放全部項目時（筆電小螢幕、平板、手機）收成「選單」按鈕 */
+@media (max-width: 1320px) {
+  .nav { gap: 2px; }
+  .nav a { padding: 8px 8px; font-size: 0.9rem; }
 }
-@media (max-width: 1000px) {
+@media (max-width: 1180px) {
   .menu-btn { display: block; min-height: 40px; }
   .nav { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--paper); flex-direction: column; align-items: stretch; padding: 8px 16px 16px; border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(31, 42, 36, 0.12); max-height: calc(100dvh - 64px); overflow-y: auto; }
   .nav.open { display: flex; }
@@ -365,3 +368,9 @@ details.card summary { cursor: pointer; font-weight: 600; }
 .finance-list strong { display: block; }
 .finance-list span { font-size: 0.9rem; color: var(--muted); }
 #finance { scroll-margin-top: 80px; }
+
+/* 頁內區塊連結（辦理流程與請款頁） */
+.tabs-inline { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.tabs-inline a { font-size: 0.9rem; padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; text-decoration: none; color: inherit; }
+.tabs-inline a:hover { border-color: var(--forest); }
+#steps { scroll-margin-top: 80px; }

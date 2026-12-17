@@ -27,7 +27,8 @@ npm run dev                  # http://localhost:3000
 | `/join` | 招生頁，招生狀態由 Notion 控制 | Notion |
 | `/organization` | 組織架構圖 | 靜態 |
 | `/meetings` | 團務會議（公開摘要） | Notion |
-| `/resources`、`/resources/process` | 團集會資源庫（依檔名自動解析）、辦理流程 | Drive |
+| `/resources` | 團集會資源庫（依檔名自動解析） | Drive |
+| `/process` | 團集會辦理流程與財務請款流程（舊網址 `/resources/process` 自動轉址） | 程式內建 |
 | `/search` | 全文搜尋（文章、行事曆、分團、頁面） | 前端即時搜尋 |
 | `/posts/{id}` | 文章內頁 | Notion |
 

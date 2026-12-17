@@ -12,8 +12,9 @@ export default function Footer() {
         </div>
         <div className="small">
           <Link href="/about">關於親子團</Link>　·　<Link href="/join">如何加入</Link>　·　<Link href="/guide">入團須知</Link>　·　
-          <Link href="/resources/process">團集會辦理流程</Link>　·　
-          <Link href="/resources/process#finance">財務請款</Link>　·　
+          <Link href="/process">團集會辦理流程</Link>　·　
+          <Link href="/process#finance">財務請款</Link>　·　
+          <Link href="/resources">團集會資源庫</Link>　·　
           <a href="https://sites.google.com/sowfamily.org/portal/Home" target="_blank" rel="noreferrer">親子團協作平台</a>　·　
           <a href="https://www.sow.org.tw/" target="_blank" rel="noreferrer">荒野保護協會</a>
         </div>

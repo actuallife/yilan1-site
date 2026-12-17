@@ -9,9 +9,17 @@ export default function ProcessPage() {
   return (
     <div className="container section" style={{ maxWidth: 860, display: 'grid', gap: 40 }}>
       <div>
-        <p className="small"><Link href="/resources">← 資源庫</Link></p>
-        <h1>團集會辦理流程</h1>
-        <p className="muted">月召與導引員辦理一次團集會的標準作業。<a href="#finance">財務請款流程 ↓</a></p>
+        <h1>團集會辦理流程與財務請款</h1>
+        <p className="muted">月召與導引員辦理一次團集會的標準作業，以及團集會後的請款方式。</p>
+        <nav className="tabs-inline" aria-label="本頁區塊">
+          <a href="#steps">團集會辦理流程</a>
+          <a href="#finance">財務請款流程</a>
+          <Link href="/resources">團集會資源庫 →</Link>
+        </nav>
+      </div>
+
+      <div id="steps">
+        <h2>團集會辦理流程</h2>
         <ol className="steps vertical">
           {PROCESS_STEPS.map((s) => (
             <li key={s.title}>

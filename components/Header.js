@@ -12,7 +12,8 @@ const NAV = [
   { href: '/guide', label: '入團須知' },
   { href: '/join', label: '如何加入' },
   { href: '/organization', label: '組織架構' },
-  { href: '/resources', label: '資源庫' },
+  { href: '/resources', label: '團集會資源庫' },
+  { href: '/process', label: '辦理流程與請款' },
   { href: '/meetings', label: '團務會議' },
 ];
 

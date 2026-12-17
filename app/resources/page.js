@@ -52,8 +52,8 @@ export default async function ResourcesPage() {
           目前共有教案 {count('教案').toLocaleString()} 份、團集會流程 {count('活動流程').toLocaleString()} 份、各團行事曆 {count('行事曆')} 份，每天自動與北區 Google Drive 同步，點檔名會開啟原始檔。
         </p>
         <p className="small" style={{ margin: '8px 0 0', display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-          <Link href="/resources/process">團集會辦理流程 →</Link>
-          <Link href="/resources/process#finance">財務請款流程 →</Link>
+          <Link href="/process">團集會辦理流程 →</Link>
+          <Link href="/process#finance">財務請款流程 →</Link>
           <a href={drive('1gI2pnpxjb4Kvguw7HEzJw_uvnZi_vo8P')} target="_blank" rel="noreferrer">115 學年度起上傳區（北區教材研發組）</a>
           <a href={drive('1nUiLYOhdQs10kkSRCIOMx0JLGkc49buE')} target="_blank" rel="noreferrer">115 學年度以前（北區親子團檔案區）</a>
         </p>
