@@ -5,10 +5,10 @@ on:
     # 每天台灣時間 03:17（UTC 19:17）
     - cron: '17 19 * * *'
   workflow_dispatch:
-  # 在 GitHub 上編輯相簿資料夾清單或精華調整清單後立即同步
+  # 在 GitHub 上編輯資料夾清單或精華調整清單後立即同步
   push:
     branches: [main]
-    paths: [data/photo-folders.txt, data/photo-picks.txt]
+    paths: [data/north-folders.txt, data/photo-folders.txt, data/photo-picks.txt]
 
 permissions:
   contents: write
@@ -26,11 +26,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - name: 讀取北區資料夾
+      - name: 讀取北區教案、流程、行事曆大寶庫（資料夾清單在 data/north-folders.txt）
         run: node scripts/sync-north.mjs
-        env:
-          # 可在 GitHub 的 Settings → Secrets and variables → Actions → Variables 設定，多個資料夾用逗號分隔
-          DRIVE_FOLDER_NORTH: ${{ vars.DRIVE_FOLDER_NORTH }}
       - name: 讀取團集會照片資料夾
         # 照片資料夾讀取失敗時不影響教案區的更新
         continue-on-error: true

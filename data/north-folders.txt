@@ -1,0 +1,18 @@
+# 北區親子團教案、流程、行事曆大寶庫：網站每天同步的 Google Drive 資料夾
+# 每行一個：類型 資料夾網址（或 ID）　＃ 後面是說明
+# 類型：教案、流程、行事曆、範本（範本只讀資料夾第一層的檔案）
+# 資料夾必須設為「知道連結的人都能檢視」。改完這個檔，GitHub Actions 會自動重新同步。
+# 同一個檔名在多個資料夾出現時，保留排在前面的那份。
+# 不同步：出席紀錄簽到表、人員出席統計表（個人資料）、精選活動照片、團務會議、各團上傳記錄。
+
+# ── 115 學年度起：北區教材研發組（年度上傳區）
+教案   https://drive.google.com/drive/folders/1ZWHRd96KqnVeIGDrNrp7q-GE0Wj6uKGh   # 親子團教案區
+流程   https://drive.google.com/drive/folders/19xmF79AO5NPXsaBBVHM09KigX2xN9hAf   # 親子團團集會流程
+行事曆 https://drive.google.com/drive/folders/1lbet44D6kCprI4XI0rK6l6-MJ8HfOoX9   # 親子團行事曆
+範本   https://drive.google.com/drive/folders/1gI2pnpxjb4Kvguw7HEzJw_uvnZi_vo8P   # 公用教案格式、命名說明
+
+# ── 115 學年度以前：北區親子團檔案區
+教案   https://drive.google.com/drive/folders/1b0kvdeLICqbfIsyW96dDGhh40nCKTV3x   # 親子團新教案區（105 學年度以後）
+教案   https://drive.google.com/drive/folders/1BD4Sl07luaZ9POWN6C57uVe6fHU066rK   # 4. 北區教案與教材
+流程   https://drive.google.com/drive/folders/1YtvBe0igCDrnUhJZfcafvfBLMK6N9XBg   # 3. 團集會計畫（團集會流程，2018 年起）
+行事曆 https://drive.google.com/drive/folders/1Qx9LVrpNkUtNsFUcrKUy3Vj5Z68X9BMh   # 1. 年度計畫（各團）

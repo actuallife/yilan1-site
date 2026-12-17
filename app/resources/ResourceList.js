@@ -5,9 +5,10 @@ import TeamChip from '@/components/TeamChip';
 import { TEAMS } from '@/lib/teams';
 
 const PAGE = 60;
-const KINDS = ['教案', '活動流程', '紀錄', '其他'];
+const KINDS = ['教案', '活動流程', '行事曆', '紀錄', '其他'];
+const urlOf = (i) => i.url || `https://drive.google.com/file/d/${i.id}/view`;
 
-export default function ResourceList({ items }) {
+export default function ResourceList({ items, themes = {} }) {
   const initialTeam = useSearchParams().get('team');
   const years = useMemo(() => [...new Set(items.map((i) => i.year).filter(Boolean))].sort((a, b) => b - a), [items]);
   const groups = useMemo(() => {
@@ -15,7 +16,6 @@ export default function ResourceList({ items }) {
     items.forEach((i) => (count[i.group] = (count[i.group] || 0) + 1));
     return Object.keys(count).sort((a, b) => (a === '宜一團' ? -1 : b === '宜一團' ? 1 : count[b] - count[a]));
   }, [items]);
-  const themes = useMemo(() => Object.fromEntries(items.filter((i) => i.theme).map((i) => [i.year, i.theme])), [items]);
 
   const [group, setGroup] = useState(groups.includes('宜一團') ? '宜一團' : 'all');
   const [year, setYear] = useState('all');
@@ -36,7 +36,7 @@ export default function ResourceList({ items }) {
       (year === 'all' || i.year === Number(year)) &&
       (team === 'all' || i.team === team) &&
       (kind === 'all' || i.kind === kind) &&
-      terms.every((t) => `${i.title} ${i.group} ${i.theme}`.toLowerCase().includes(t)),
+      terms.every((t) => `${i.title} ${i.group} ${themes[i.year] || ''}`.toLowerCase().includes(t)),
   );
 
   // 依學年度分段顯示
@@ -52,7 +52,7 @@ export default function ResourceList({ items }) {
       <div className="filters">
         <div className="field">
           <label htmlFor="f-q" className="small">關鍵字</label>
-          <input id="f-q" type="search" placeholder="例如：淨灘、植物、夜觀" value={q} onChange={(e) => reset(setQ)(e.target.value)} />
+          <input id="f-q" type="search" placeholder="例如：淨灘、植物、夜觀、入團" value={q} onChange={(e) => reset(setQ)(e.target.value)} />
         </div>
         <div className="field">
           <label htmlFor="f-group" className="small">團</label>
@@ -96,7 +96,7 @@ export default function ResourceList({ items }) {
           <ul className="res-list">
             {s.rows.map((i) => (
               <li key={i.id}>
-                <a href={i.url} target="_blank" rel="noreferrer" className="res-title">{i.title}</a>
+                <a href={urlOf(i)} target="_blank" rel="noreferrer" className="res-title">{i.title}</a>
                 <div className="res-meta">
                   {i.team && <TeamChip slug={i.team} />}
                   <span className="chip">{i.kind}</span>
