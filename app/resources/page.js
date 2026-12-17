@@ -53,6 +53,7 @@ export default async function ResourcesPage() {
         </p>
         <p className="small" style={{ margin: '8px 0 0', display: 'flex', gap: 16, flexWrap: 'wrap' }}>
           <Link href="/resources/process">團集會辦理流程 →</Link>
+          <Link href="/resources/process#finance">財務請款流程 →</Link>
           <a href={drive('1gI2pnpxjb4Kvguw7HEzJw_uvnZi_vo8P')} target="_blank" rel="noreferrer">115 學年度起上傳區（北區教材研發組）</a>
           <a href={drive('1nUiLYOhdQs10kkSRCIOMx0JLGkc49buE')} target="_blank" rel="noreferrer">115 學年度以前（北區親子團檔案區）</a>
         </p>
