@@ -3,10 +3,13 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import Logo from './Logo';
+import { SIGNUP_URL } from '@/lib/content';
 
 const NAV = [
   { href: '/about', label: '關於我們' },
   { href: '/calendar', label: '行事曆' },
+  // 宜一團既有的報名網頁，開新視窗
+  { href: SIGNUP_URL, label: '團集會報名', external: true },
   { href: '/teams', label: '分團' },
   { href: '/albums', label: '相簿' },
   { href: '/guide', label: '入團須知' },
@@ -36,11 +39,17 @@ export default function Header() {
           {open ? '關閉' : '選單'}
         </button>
         <nav id="nav" className={`nav ${open ? 'open' : ''}`} aria-label="主選單">
-          {NAV.map((n) => (
-            <Link key={n.href} href={n.href} aria-current={pathname.startsWith(n.href) ? 'page' : undefined}>
-              {n.label}
-            </Link>
-          ))}
+          {NAV.map((n) =>
+            n.external ? (
+              <a key={n.href} href={n.href} target="_blank" rel="noreferrer" className="nav-signup">
+                {n.label}<span className="sr-only">（開新視窗）</span>
+              </a>
+            ) : (
+              <Link key={n.href} href={n.href} aria-current={pathname.startsWith(n.href) ? 'page' : undefined}>
+                {n.label}
+              </Link>
+            ),
+          )}
           <Link href="/search" className="search-link" aria-current={pathname === '/search' ? 'page' : undefined}>
             🔍 搜尋
           </Link>
