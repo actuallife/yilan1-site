@@ -5,16 +5,17 @@ import { useState, useEffect } from 'react';
 import Logo from './Logo';
 import { SIGNUP_URL } from '@/lib/content';
 
+// 選單順序：認識我們 → 參加活動 → 想加入 → 幹部與志工
 const NAV = [
   { href: '/about', label: '關於我們' },
+  { href: '/organization', label: '組織架構' },
+  { href: '/teams', label: '分團' },
   { href: '/calendar', label: '行事曆' },
   // 宜一團既有的報名網頁，開新視窗
   { href: SIGNUP_URL, label: '團集會報名', external: true },
-  { href: '/teams', label: '分團' },
   { href: '/albums', label: '相簿' },
   { href: '/guide', label: '入團須知' },
   { href: '/join', label: '如何加入' },
-  { href: '/organization', label: '組織架構' },
   { href: '/resources', label: '團集會資源庫' },
   { href: '/process', label: '團集會辦理與請款' },
   { href: '/meetings', label: '團務會議' },
