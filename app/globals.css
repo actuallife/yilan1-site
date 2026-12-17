@@ -389,3 +389,4 @@ details.card summary { cursor: pointer; font-weight: 600; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .nav a.nav-signup { color: var(--forest-dark); font-weight: 700; }
 .nav a.nav-signup::after { content: '↗'; font-size: 0.75em; margin-left: 2px; }
+.kid-list .role { margin-left: 4px; font-size: 0.7rem; background: var(--forest); color: #fff; border-radius: 999px; padding: 1px 6px; }

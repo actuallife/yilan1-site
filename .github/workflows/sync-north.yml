@@ -1,4 +1,4 @@
-name: 同步北區教案區與相簿
+name: 同步北區教案區、相簿與小隊名單
 
 on:
   schedule:
@@ -28,6 +28,9 @@ jobs:
           node-version: 24
       - name: 讀取北區教案、流程、行事曆大寶庫（資料夾清單在 data/north-folders.txt）
         run: node scripts/sync-north.mjs
+      - name: 讀取報名系統的各分團小隊名單（只存自然名與團級）
+        continue-on-error: true
+        run: node scripts/sync-roster.mjs
       - name: 讀取團集會照片資料夾
         # 照片資料夾讀取失敗時不影響教案區的更新
         continue-on-error: true

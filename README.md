@@ -63,6 +63,7 @@ npm run dev                  # http://localhost:3000
   - **網站只顯示精華**：`scripts/curate/` 會下載每張照片的小縮圖分析，去除重複和相似的照片（連拍、重複上傳），再依清晰度、有沒有拍到人臉、曝光和色彩評分，並讓精華涵蓋整個活動。每本相簿約精選 8～30 張，大合照只留一兩張。分析結果存在 `data/photo-features.json`，之後只分析新照片。有些照片本身是躺著的（相機沒記錄方向），轉 90° 後也像有人臉的照片不會選進精華，避免網站出現躺著的照片。人臉偵測模型是 [Ultra-Light-Fast-Generic-Face-Detector-1MB](https://github.com/Linzaer/Ultra-Light-Fast-Generic-Face-Detector-1MB)（MIT 授權），只用來判斷「有沒有臉」，不會辨識是誰。
   - 想手動調整精華：在 GitHub 網頁上編輯 [`data/photo-picks.txt`](data/photo-picks.txt)，一行一張照片，`+ 連結` 一定放進精華、`- 連結` 一定不放（照片連結在網站放大照片後按「開啟原檔」取得）。存檔後會自動重新挑選。
   - 照片縮圖直接由 Google Drive 提供，網站本身不儲存照片；在 Drive 刪除照片或取消連結分享，隔天同步後網站上就不再出現。
+- **各分團小隊名單**：GitHub Actions 每天從宜一團團集會報名系統（`bit.ly/sow-ila01-115` 的 Apps Script）讀取名冊，用 `scripts/sync-roster.mjs` 只取出孩子的自然名、團級、小隊與小隊導引員，存成 `data/roster.json`，顯示在各分團頁的「小隊名單」。本名、性別、家庭代碼等個人資料不會寫入。名冊改了，隔天網站就會更新；本機手動同步：`node scripts/sync-roster.mjs`。
 - **北區親子團～教案、流程、行事曆～大寶庫**：北區共用的 Google Drive 資料夾（115 學年度以前的「北區親子團檔案區」和 115 學年度起的「北區教材研發組（年度上傳區）」）是舊式連結分享，Google API 金鑰無法讀取。所以改由 GitHub Actions（`.github/workflows/sync-north.yml`）每天台灣時間 03:17 讀取公開頁面，把檔案清單存成 `data/north-index.json`，有變動才提交，Vercel 會自動重新部署。網站依資料夾（學年度或西元年／月份、分團、團名）和 `ILA01B11504…` 檔名代碼自動分類成教案、活動流程、行事曆；同一個檔名出現在多個資料夾只列一次。
   - 資料夾清單在 [`data/north-folders.txt`](data/north-folders.txt)，一行一個「類型 資料夾網址」。新增或移除資料夾直接在 GitHub 網頁上編輯，存檔後會自動重新同步。資料夾必須是「知道連結的人都能檢視」。
   - 不同步出席紀錄簽到表、人員出席統計表（含個人資料）、精選活動照片、團務會議與各團上傳記錄。

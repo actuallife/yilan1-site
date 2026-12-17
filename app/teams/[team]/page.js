@@ -9,7 +9,7 @@ import { getPosts, getTeamPage } from '@/lib/notion';
 import { getTeamCalendar } from '@/lib/google';
 import { albumSummaries } from '@/lib/photos';
 import { LEADER_HISTORY, PHOTOGRAPHERS, SIGNUP_URL } from '@/lib/content';
-import { ROSTER, ROSTER_YEAR } from '@/lib/roster';
+import { ROSTER, ROSTER_YEAR, ROSTER_UPDATED } from '@/lib/roster';
 import { todayTW } from '@/lib/date';
 
 export const revalidate = 300;
@@ -129,13 +129,13 @@ export default async function TeamPage({ params }) {
                     {sq.guides.length > 0 && <p className="small muted" style={{ margin: '0 0 8px' }}>導引員：{sq.guides.join('、')}</p>}
                     <ul className="kid-list">
                       {sq.kids.map((k) => (
-                        <li key={k.n}>{k.n}{k.lv && <span className="lv">{k.lv}</span>}</li>
+                        <li key={k.n}>{k.n}{k.lv && <span className="lv">{k.lv}</span>}{k.role && <span className="role">{k.role}</span>}</li>
                       ))}
                     </ul>
                   </article>
                 ))}
               </div>
-              <p className="small muted" style={{ margin: '8px 0 0' }}>只列自然名與團級。名單異動請通知資訊組更新。</p>
+              <p className="small muted" style={{ margin: '8px 0 0' }}>名單每天與團集會報名系統同步（{ROSTER_UPDATED} 更新），只列自然名與團級。</p>
             </section>
           )}
 
