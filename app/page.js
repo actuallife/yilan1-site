@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { SIGNUP_URL } from '@/lib/content';
 import MountainSea from '@/components/MountainSea';
 import TeamCard from '@/components/TeamCard';
 import PostList from '@/components/PostList';
@@ -27,7 +28,8 @@ export default async function Home() {
           <h1>荒野親子團 宜一團</h1>
           <p className="theme">115 學年度年主題：<strong>山與海～從源頭到盡頭</strong></p>
           <div className="btn-row">
-            <Link href="/calendar" className="btn light">📅 看行事曆</Link>
+            <a href={SIGNUP_URL} className="btn light" target="_blank" rel="noreferrer">✍️ 團集會報名</a>
+            <Link href="/calendar" className="btn ghost">📅 看行事曆</Link>
             <Link href="/join" className="btn ghost">🌱 我想加入</Link>
           </div>
         </div>

@@ -1,10 +1,11 @@
 import { TEAMS, getTeam } from '@/lib/teams';
 import { fmtRange } from '@/lib/date';
 import { eagleDate, leadOf, placeOf } from '@/lib/calendar';
+import { SIGNUP_URL } from '@/lib/content';
 
 const short = (iso) => iso && `${Number(iso.slice(5, 7))}/${Number(iso.slice(8, 10))}`;
 
-export default function EventCard({ ev, status, only, signupTeam }) {
+export default function EventCard({ ev, status, only }) {
   const cls = ['event', ev.joint && 'joint', ev.special === 'recruit' && 'recruit', status].filter(Boolean).join(' ');
   const teams = only ? TEAMS.filter((t) => t.slug === only) : TEAMS;
   const ed = eagleDate(ev);
@@ -57,9 +58,9 @@ export default function EventCard({ ev, status, only, signupTeam }) {
           初勘 {short(ev.scout[0])}・總勘 {short(ev.scout[1])}
         </p>
       )}
-      {signupTeam && status !== 'past' && !ev.special && !ev.dateTBD && (
+      {status !== 'past' && !ev.special && !ev.dateTBD && (
         <p style={{ margin: '12px 0 0' }}>
-          <a className="btn" href={`/teams/${signupTeam}/signup/${ev.date}`}>家長報名</a>
+          <a className="btn" href={SIGNUP_URL} target="_blank" rel="noreferrer">✍️ 團集會報名</a>
         </p>
       )}
     </article>

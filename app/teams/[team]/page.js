@@ -8,7 +8,8 @@ import { TEAMS, getTeam } from '@/lib/teams';
 import { getPosts, getTeamPage } from '@/lib/notion';
 import { getTeamCalendar } from '@/lib/google';
 import { albumSummaries } from '@/lib/photos';
-import { LEADER_HISTORY, PHOTOGRAPHERS } from '@/lib/content';
+import { LEADER_HISTORY, PHOTOGRAPHERS, SIGNUP_URL } from '@/lib/content';
+import { ROSTER, ROSTER_YEAR } from '@/lib/roster';
 import { todayTW } from '@/lib/date';
 
 export const revalidate = 300;
@@ -49,6 +50,7 @@ export default async function TeamPage({ params }) {
             <a href="#intro">分團介紹</a>
             <a href="#news">最新公告</a>
             <a href="#schedule">近期集會</a>
+            {ROSTER[team.slug] && <a href="#squads">小隊名單</a>}
             <a href="#album">活動相簿</a>
             <a href="#people">團隊</a>
           </nav>
@@ -98,18 +100,44 @@ export default async function TeamPage({ params }) {
           <section id="schedule">
             <div className="section-head">
               <h2>近期集會</h2>
-              <Link href="/calendar">完整行事曆 →</Link>
+              <span style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
+                <a href={SIGNUP_URL} target="_blank" rel="noreferrer">✍️ 團集會報名</a>
+                <Link href="/calendar">完整行事曆 →</Link>
+              </span>
             </div>
             {team.slug === 'eagle' && (
               <p className="notice info small">翔鷹團部分日期與母團不同，請以鷹團公告為準。</p>
             )}
             <div className="grid">
               {upcoming.map((e) => (
-                <EventCard key={e.date} ev={e} only={team.slug} signupTeam={team.slug !== 'parents' ? team.slug : null} />
+                <EventCard key={e.date} ev={e} only={team.slug} />
               ))}
               {!upcoming.length && <p className="muted">本學年度集會已全部結束。</p>}
             </div>
           </section>
+
+          {ROSTER[team.slug] && (
+            <section id="squads">
+              <div className="section-head">
+                <h2>{ROSTER_YEAR} 學年度{team.slug === 'eagle' ? '小鷹' : '小隊'}名單</h2>
+                <span className="small muted">共 {ROSTER[team.slug].reduce((n, s) => n + s.kids.length, 0)} 位</span>
+              </div>
+              <div className={team.slug === 'eagle' ? '' : 'squad-grid'}>
+                {ROSTER[team.slug].map((sq) => (
+                  <article key={sq.name} className="card squad-card" style={{ '--c': team.color }}>
+                    {team.slug !== 'eagle' && <h3>{sq.name}<span className="small muted">　{sq.kids.length} 位</span></h3>}
+                    {sq.guides.length > 0 && <p className="small muted" style={{ margin: '0 0 8px' }}>導引員：{sq.guides.join('、')}</p>}
+                    <ul className="kid-list">
+                      {sq.kids.map((k) => (
+                        <li key={k.n}>{k.n}{k.lv && <span className="lv">{k.lv}</span>}</li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+              <p className="small muted" style={{ margin: '8px 0 0' }}>只列自然名與團級。名單異動請通知資訊組更新。</p>
+            </section>
+          )}
 
           <section id="album">
             <div className="section-head">
@@ -144,14 +172,6 @@ export default async function TeamPage({ params }) {
               <ul className="name-list">{(page?.guides?.length ? page.guides : team.guides).map((g) => <li key={g}>{g}</li>)}</ul>
             ) : (
               <p className="small muted" style={{ margin: 0 }}>名單待更新。</p>
-            )}
-            {team.eagles && (
-              <div style={{ marginTop: 12 }}>
-                <div className="small muted">小鷹</div>
-                {team.eagles.map((g) => (
-                  <p key={g.level} className="small" style={{ margin: '2px 0' }}><b>{g.level}</b>　{g.names.join('、')}</p>
-                ))}
-              </div>
             )}
             {PHOTOGRAPHERS[team.slug] && (
               <p className="small" style={{ margin: '10px 0 0' }}>📷 攝影：{PHOTOGRAPHERS[team.slug].join('、')}</p>

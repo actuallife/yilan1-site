@@ -1,4 +1,5 @@
 'use client';
+import { SIGNUP_URL } from '@/lib/content';
 import { useCallback, useEffect, useState } from 'react';
 
 const LABEL = { present: '到', leave: '假', absent: '缺' };
@@ -28,7 +29,7 @@ export default function AttendanceClient({ team, squads, meetings, initialDate }
     const u = new URL(window.location.href);
     u.searchParams.set('date', date);
     window.history.replaceState(null, '', u);
-    setLink(`${window.location.origin}/teams/${team}/signup/${date}`);
+    setLink(SIGNUP_URL);
   }, [load, date, team]);
 
   async function post(body) {

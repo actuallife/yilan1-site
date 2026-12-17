@@ -1,4 +1,5 @@
 import EventCard from '@/components/EventCard';
+import { SIGNUP_URL } from '@/lib/content';
 import { getCalendar } from '@/lib/google';
 import { monthKey, monthLabel, todayTW } from '@/lib/date';
 
@@ -21,6 +22,7 @@ export default async function CalendarPage() {
       <p className="muted">
         每月一次團集會（通常為週日）。每筆活動列出各分團當次的<strong>月召</strong>——月召是團集會的現場負責人，請假或有任何問題請聯絡月召。
       </p>
+      <p><a href={SIGNUP_URL} className="btn" target="_blank" rel="noreferrer">✍️ 團集會報名</a></p>
       {source === 'default' && (
         <p className="notice info small">資料取自「宜一行事曆115學年度」試算表（2026/11/21 版）。翔鷹團日期與地點不同時另外標示。</p>
       )}
