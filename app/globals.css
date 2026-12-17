@@ -356,3 +356,5 @@ details.card summary { cursor: pointer; font-weight: 600; }
 .chip-links a { font-size: 0.9rem; padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; text-decoration: none; color: inherit; }
 .chip-links a:hover { border-color: var(--forest); }
 .chip-links a.on { background: var(--forest); color: #fff; border-color: var(--forest); }
+.theme-card { border-left: 5px solid var(--forest); }
+.theme-now { margin: 4px 0 10px; font-size: 1.25rem; font-weight: 700; color: var(--forest); line-height: 1.6; }

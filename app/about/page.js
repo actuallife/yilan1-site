@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { TEAMS, teamColor } from '@/lib/teams';
+import northIndex from '@/data/north-index.json';
 import {
   MISSION, IDEALS, CONTENTS, RULES_INTRO, MEMBERSHIP, CEREMONIES, COUNCIL_RULE,
   OFFICIAL_LINKS, REFERENCE_DOCS, SOURCE,
@@ -10,7 +11,19 @@ export const metadata = {
   description: '荒野親子團的創設宗旨、教育理念、蟻蜂鹿鷹育四大生活規律與團員須知，摘錄自親子團總團施行細則（115 年增修）。',
 };
 
+// 學年度主題：取自北區教案區各學年度資料夾名稱（每天同步）
+function yearThemes() {
+  const now = new Date(Date.now() + 8 * 3600e3);
+  const current = now.getUTCFullYear() - 1911 - (now.getUTCMonth() + 1 < 8 ? 1 : 0);
+  const list = Object.entries(northIndex.themes || {})
+    .map(([y, t]) => ({ year: Number(y), theme: t }))
+    .filter((t) => t.year <= current)
+    .sort((a, b) => b.year - a.year);
+  return { current: list.find((t) => t.year === current), past: list.filter((t) => t.year !== current) };
+}
+
 export default function AboutPage() {
+  const themes = yearThemes();
   return (
     <div className="container section" style={{ display: 'grid', gap: 40 }}>
       <header>
@@ -24,6 +37,30 @@ export default function AboutPage() {
         <h2>創設宗旨</h2>
         <blockquote className="mission">{MISSION}</blockquote>
       </section>
+
+      {themes.current && (
+        <section id="theme">
+          <h2>年度主題</h2>
+          <div className="card theme-card">
+            <p className="small muted" style={{ margin: 0 }}>{themes.current.year} 學年度</p>
+            <p className="theme-now">{themes.current.theme}</p>
+            <p className="small" style={{ margin: 0 }}>
+              北區各團的團集會依年度主題設計，<Link href="/resources">到資源庫看各團的教案與流程 →</Link>
+            </p>
+          </div>
+          {themes.past.length > 0 && (
+            <details className="box" style={{ marginTop: 12 }}>
+              <summary>歷年主題</summary>
+              <ul className="link-list" style={{ marginTop: 8, listStyle: 'none', paddingLeft: 0 }}>
+                {themes.past.map((t) => (
+                  <li key={t.year}><strong>{t.year} 學年度</strong>　{t.theme}</li>
+                ))}
+              </ul>
+            </details>
+          )}
+          <p className="small muted" style={{ margin: '8px 0 0' }}>主題名稱取自北區教案區各學年度資料夾，以總團公告為準。</p>
+        </section>
+      )}
 
       <section className="grid grid-2">
         <div className="card">
